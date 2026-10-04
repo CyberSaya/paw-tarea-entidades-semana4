@@ -1,0 +1,124 @@
+﻿@*
+    Vista Index de Category  (PAW.Web/Views/Category/Index.cshtml)
+    - @model indica el tipo de dato que manda el controller: una lista de CategoryDTO.
+    - Mantiene el mismo diseno que Product: card, tabla con encabezado oscuro y
+      botones Edit / Details / Delete.
+    - Para otra entidad solo cambian el @model, los <th> y las columnas <td>.
+*@
+@model IEnumerable<PAW.Models.DTO.CategoryDTO>
+@{
+    ViewData["Title"] = "Category Page";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Categories</h2>
+
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i>
+            Add Category
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-striped table-hover align-middle">
+
+                    @* Las fechas son DateTime? (pueden ser NULL en la BD), por eso
+                       se usa ?.ToString(...): si es null no se cae, solo queda vacio. *@
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Category ID</th>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Modified By</th>
+                            <th>Modified Date</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @* Si la API devolvio datos se dibuja una fila por registro;
+                           si no, se muestra el mensaje de "no encontrado". *@
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @item.CategoryId
+                                    </td>
+
+                                    <td>
+                                        <strong>@item.Name</strong>
+                                    </td>
+
+                                    <td>
+                                        @item.Description
+                                    </td>
+
+                                    <td>
+                                        @item.ModifiedBy
+                                    </td>
+
+                                    <td>
+                                        @(item.ModifiedDate?.ToString("yyyy-MM-dd HH:mm"))
+                                    </td>
+
+                                    <td class="text-center">
+
+                                        <div class="btn-group" role="group">
+
+                                            <!-- Edit -->
+                                            <a asp-action="Edit"
+                                               asp-route-id="@item.Id"
+                                               class="btn btn-sm btn-warning">
+                                                Edit
+                                            </a>
+
+                                            <!-- Details -->
+                                            <a asp-action="Details"
+                                               asp-route-id="@item.Id"
+                                               class="btn btn-sm btn-info">
+                                                Details
+                                            </a>
+
+                                            <!-- Delete -->
+                                            <a asp-action="Delete"
+                                               asp-route-id="@item.Id"
+                                               class="btn btn-sm btn-danger">
+                                                Delete
+                                            </a>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center">
+                                    No categories found.
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
