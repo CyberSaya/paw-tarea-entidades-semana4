@@ -19,6 +19,7 @@ builder.Services.AddScoped<IRoleRepository, RoleRepository>();
 builder.Services.AddScoped<ISupplierRepository, SupplierRepository>();
 builder.Services.AddScoped<IPawTaskRepository, PawTaskRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IUserActionRepository, UserActionRepository>();
 builder.Services.AddDbContext<ProductDbContext>();
 
 var app = builder.Build();
