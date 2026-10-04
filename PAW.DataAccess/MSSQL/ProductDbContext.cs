@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using PAW.Models;
-using PawTask = PAW.Models.Task;
 
 namespace PAW.DataAccess.MSSQL;
 
@@ -236,6 +235,8 @@ public partial class ProductDbContext : DbContext
         modelBuilder.Entity<PawTask>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PK__Tasks__3214EC07FEFEEFF5");
+
+            entity.ToTable("Tasks");
 
             entity.Property(e => e.CreatedAt).HasColumnType("datetime");
             entity.Property(e => e.Description).HasMaxLength(1000);
